@@ -4,7 +4,10 @@
     "type": "module",
     "scripts": {
         "build": "vite build",
-        "dev": "vite"
+        "dev": "npm run development",
+        "development": "npx concurrently -c \"#93c5fd,#c4b5fd,#fb7185,#fdba74\" \"php artisan serve\" \"php artisan queue:listen --tries=1\" \"vite\" --names=server,queue,vite --kill-others",
+        "hot": "vite --host",
+        "prod": "npm run production"
     },
     "devDependencies": {
         "@tailwindcss/vite": "^4.0.0",
